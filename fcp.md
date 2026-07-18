@@ -18,6 +18,8 @@ The First Contentful Paint (FCP) metric measures the time from when the page sta
 | Poor              |    >3.0s |   >1.6s  |
 | Theoretical min   |     0.6s |    160ms |
 
+> **Note:** the official Web Vitals thresholds (good <1.8s) are device-agnostic. The stricter desktop values above are unofficial guidance, since desktop devices and networks are typically much faster.
+
 ## Most common issues
 
 - Render-blocking resources in the critical path
@@ -34,9 +36,14 @@ The First Contentful Paint (FCP) metric measures the time from when the page sta
   - Parallelize dependency loading
   - [Keep request counts low and transfer sizes small](https://developer.chrome.com/docs/lighthouse/performance/resource-summary)
   - [Avoid enormous render-blocking payloads](https://developer.chrome.com/docs/lighthouse/performance/total-byte-weight)
-- Use [preload](https://developer.chrome.com/docs/lighthouse/performance/uses-rel-preload)/[preconnect](https://developer.chrome.com/docs/lighthouse/performance/uses-rel-preconnect) headers or meta tags for required 3rd-party connections
-- [Optimize custom fonts](https://developer.chrome.com/docs/lighthouse/performance/font-display)
-- Minify large CSS/JS files
+- Use [preconnect](https://developer.chrome.com/docs/lighthouse/performance/uses-rel-preconnect) for required 3rd-party origins, and [preload](https://developer.chrome.com/docs/lighthouse/performance/uses-rel-preload) only for late-discovered critical resources
+  - Don't preload-spam: every preload competes with the critical path for bandwidth; a handful of well-chosen ones beats a long list
+  - Combine with [`fetchpriority`](https://web.dev/articles/fetch-priority) to tell the browser which preloads matter most
+  - Deliver these hints even earlier via [103 Early Hints](https://developer.chrome.com/docs/web-platform/early-hints)
+- If a resource genuinely must block first paint (e.g. an A/B testing snippet), mark it explicitly with the [`blocking="render"`](https://developer.chrome.com/blog/blocking-render) attribute instead of relying on loading order side-effects — and keep such resources to a strict minimum
+- [Optimize custom fonts](https://developer.chrome.com/docs/lighthouse/performance/font-display) (use `font-display: swap` or `optional`, subset your fonts, self-host them)
+- Minify and compress large CSS/JS files (Brotli or zstd, see [TTFB](./ttfb.md))
+- Make sure your pages are eligible for the [back/forward cache (bfcache)](https://web.dev/articles/bfcache) and [prerendering](https://developer.chrome.com/docs/web-platform/prerender-pages) — restored/prerendered navigations paint near-instantly and count in your field data
 
 ## How to measure
 
@@ -63,9 +70,10 @@ onFCP(console.log);
 Follow the steps in one of:
 - [FCP in our performance audit](./performance-audit.md#fcplcp) article
 - the [FCP event](https://developer.chrome.com/docs/devtools/performance/reference#timings) in the Chrome DevTools performance audit view timings
-- the [first contentful paint](https://docs.webpagetest.org/getting-started/#first-contentful-paint) metric in the [webpagetest.org]() site perfromance audit
+- the [first contentful paint](https://docs.webpagetest.org/getting-started/#first-contentful-paint) metric in the [WebPageTest](https://www.webpagetest.org/) site performance audit
 
 
 ## References
 - https://web.dev/articles/fcp
+- https://web.dev/learn/performance/understanding-the-critical-path
 - https://www.debugbear.com/docs/metrics/first-contentful-paint
