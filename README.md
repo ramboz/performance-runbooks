@@ -26,6 +26,18 @@ Diagnostic and lab metrics that help you understand and improve the Core Web Vit
 - **First Input Delay (FID)**: replaced by [INP](./inp.md) as a Core Web Vital in March 2024, and fully retired in September 2024. Support for it was removed in [web-vitals v5](https://github.com/GoogleChrome/web-vitals/blob/main/docs/upgrading-to-v5.md).
 - **Time to Interactive (TTI)**: removed from Lighthouse in version 10. Use [TBT](./tbt.md) and [INP](./inp.md) instead.
 
+## Use-case runbooks
+
+The metric runbooks above tell you *which* metric is failing; the [use-case runbooks](./use-cases/README.md) pick up from there with per-root-cause fixes — when each applies, when to skip it, concrete code, and the anti-patterns to avoid:
+
+- [Layout stability](./use-cases/layout-stability.md) — shifting banners, embeds, sticky headers, JS reveals (CLS)
+- [Images](./use-cases/images.md) — space reservation and LCP hero delivery (CLS, LCP)
+- [Fonts](./use-cases/fonts.md) — `font-display`, size-adjusted fallbacks, formats, when (not) to preload (CLS, LCP, FCP)
+- [Critical rendering path](./use-cases/critical-path.md) — render-blocking resources, request chains, preload/preconnect (FCP, LCP)
+- [JavaScript cost](./use-cases/javascript-cost.md) — long tasks, code splitting, unused code, facades (TBT, INP, LCP)
+- [Third parties](./use-cases/third-parties.md) — deferral safety, consent gating, tag containers (LCP, INP, TBT, CLS)
+- [Server response](./use-cases/server-response.md) — cache diagnosis, redirects, compression (TTFB, LCP)
+
 ## Related performance topics
 
 - [Marketing Technologies (MarTech)](./martech.md) 3rd-party libraries

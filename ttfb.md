@@ -38,6 +38,8 @@ TTFB is essentially composed of:
 
 ## Most common optimizations
 
+> For step-by-step fixes with code examples and anti-patterns, see the [server response](./use-cases/server-response.md) use-case runbook.
+
 - Self-hosting 3rd-party dependencies to reduce domain lookup overhead
 - Use a CDN with global locations for all hosts (including DNS)
 - Use local 3rd-party APIs, co-located within the CDN pop regions

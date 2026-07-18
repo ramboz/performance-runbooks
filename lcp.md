@@ -38,6 +38,8 @@ A well-optimized page spends nearly all of its LCP time in TTFB + load duration;
 
 ## Most common optimizations
 
+> For step-by-step fixes with code examples and anti-patterns, see the use-case runbooks: [images](./use-cases/images.md), [critical rendering path](./use-cases/critical-path.md), [fonts](./use-cases/fonts.md) and [server response](./use-cases/server-response.md).
+
 - Follow the [TTFB](./ttfb.md) optimizations
 - Follow the [FCP](./fcp.md) optimizations
 - Include the LCP element in the initial HTML document so the preload scanner discovers it immediately (avoid CSS background images and JS-injected images for the LCP)

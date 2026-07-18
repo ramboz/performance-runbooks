@@ -33,6 +33,8 @@ Every interaction is composed of 3 phases, and knowing which one dominates tells
 
 ## Most common optimizations
 
+> For step-by-step fixes with code examples and anti-patterns, see the use-case runbooks: [JavaScript cost](./use-cases/javascript-cost.md) and [third parties](./use-cases/third-parties.md).
+
 ### Reduce input delay
 
 - Reduce and break up background activity on the main thread

@@ -30,6 +30,8 @@ TBT is a lab-only metric: it is the closest Lighthouse proxy for [INP](./inp.md)
 
 ## Most common optimizations
 
+> For step-by-step fixes with code examples and anti-patterns, see the use-case runbooks: [JavaScript cost](./use-cases/javascript-cost.md) and [third parties](./use-cases/third-parties.md).
+
 - Delay long running tasks until after the page is loaded if possible
   - Defer the loading of tag managers (typically a good option for the MarTech)
   - Leverage the [`IntersectionObserver`](https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserver) API to run tasks when an element becomes visible in the viewport
