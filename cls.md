@@ -33,6 +33,8 @@ CLS is essentially composed of:
 
 ## Most common optimizations
 
+> For step-by-step fixes with code examples and anti-patterns, see the use-case runbooks: [layout stability](./use-cases/layout-stability.md), [images](./use-cases/images.md) and [fonts](./use-cases/fonts.md).
+
 - Insert/re-order/remove DOM elements before the page is made visible to the user
 - Set proper `height` and `width` properties for images, ads or social embeds before they are loaded, or set the `aspect-ratio` CSS property
 - Animate using the CSS `transform` property rather than direct CSS position and size properties

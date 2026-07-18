@@ -26,6 +26,8 @@ MarTech solutions typically include:
 
 ## Most common optimizations
 
+> For the deferral-safety decision procedure (which scripts are safe to defer, and which must stay synchronous) and step-by-step loading patterns, see the [third parties](./use-cases/third-parties.md) use-case runbook.
+
 - Don't expect too much from [Partytown](https://partytown.builder.io/), it has several limitations and still causes TBT in the end
 - Delay all the MarTech integrations to the end of the page load, if content personalization and A/B tests are not required
 - Remove redundant and unused Tags from the Tag container

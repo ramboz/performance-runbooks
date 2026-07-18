@@ -29,6 +29,8 @@ The First Contentful Paint (FCP) metric measures the time from when the page sta
 
 ## Most common optimizations
 
+> For step-by-step fixes with code examples and anti-patterns, see the use-case runbooks: [critical rendering path](./use-cases/critical-path.md), [fonts](./use-cases/fonts.md) and [server response](./use-cases/server-response.md).
+
 - Follow the [TTFB](./ttfb.md) optimizations
 - Include the FCP element in the initial HTML document
 - Optimize the critical path and defer non-essential CSS & JS
