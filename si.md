@@ -26,15 +26,16 @@ The Speed Index (SI) metric measures how quickly content is visually displayed d
 
 ## Most common optimizations
 
-- Follow the Bad [TTFB](./ttfb.md), [TBT](./tbt.md) and [FCP](./fcp.md) optimizations
+- Follow the [TTFB](./ttfb.md), [TBT](./tbt.md) and [FCP](./fcp.md) optimizations
 - [Minimize main thread work](https://developer.chrome.com/docs/lighthouse/performance/mainthread-work-breakdown)
 - Prioritize the rendering of the content in the initial viewport
+- Use CSS [`content-visibility: auto`](https://web.dev/articles/content-visibility) on below-the-fold sections so the browser can focus its rendering work on the initial viewport
 
 ## How to measure
 
 Follow the steps in one of:
 - the [Speed Index](https://developer.chrome.com/docs/lighthouse/performance/speed-index) in the Chrome DevTools Lighthouse or PageSpeed Insights report
-- the [Speed Index](https://docs.webpagetest.org/metrics/speedindex/) metric in the [webpagetest.org]() site perfromance audit
+- the [Speed Index](https://docs.webpagetest.org/metrics/speedindex/) metric in the [WebPageTest](https://www.webpagetest.org/) site performance audit
 
 ## How to debug
 
